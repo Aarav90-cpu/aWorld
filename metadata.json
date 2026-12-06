@@ -1,0 +1,6 @@
+{
+  "name": "Remotion Studio",
+  "description": "Remotion Studio workspace (my-video) with consolidated Remotion, Three.js, and motion skills in .gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

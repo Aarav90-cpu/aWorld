@@ -1,0 +1,46 @@
+{
+  "name": "ai-studio-applet",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm --prefix my-video install --no-audit --no-fund",
+    "dev": "node scripts/dev-studio.mjs",
+    "build": "npm --prefix my-video run build",
+    "build:pages": "my-video/node_modules/.bin/remotion bundle my-video/src/index.ts --public-dir my-video/public --out-dir my-video/build",
+    "start": "node scripts/dev-studio.mjs",
+    "lint": "npm --prefix my-video run lint",
+    "test": "npx --yes tsx --test my-video/src/scene/skyMath.test.ts my-video/src/scene/island/islandMath.test.ts my-video/src/scene/island/islandBuildingsMath.test.ts my-video/src/scene/roads/roadNetworkMath.test.ts my-video/src/scene/airport/airport.test.ts my-video/src/scene/apartment/heroApartmentRoom.test.ts my-video/src/scene/characters/cityCharactersPlacement.test.ts my-video/src/scene/characters/guy/basePersonRig.test.ts my-video/src/scene/characters/ember/emberPhysics.test.ts my-video/src/scene/characters/lumi/lumiRig.test.ts my-video/src/scene/characters/villain/villainPhysics.test.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@hookform/resolvers": "^5.2.1",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/three": "^4.0.548",
+    "@types/three": "^0.187.0",
+    "autoprefixer": "^10.4.21",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.553.0",
+    "motion": "^12.23.24",
+    "next": "^15.4.9",
+    "postcss": "^8.5.6",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "tailwind-merge": "^3.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.11",
+    "@tailwindcss/typography": "^0.5.19",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.0.8",
+    "firebase-tools": "^15.0.0",
+    "tailwindcss": "4.1.11",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "5.9.3"
+  }
+}

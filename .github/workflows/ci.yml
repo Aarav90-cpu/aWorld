@@ -1,0 +1,52 @@
+name: CI — Lint, Test & Build Remotion Studio
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: my-video/package-lock.json
+
+      - name: Install Remotion Studio dependencies
+        working-directory: my-video
+        run: npm ci --no-audit --no-fund
+
+      - name: Run ESLint & TypeScript typecheck
+        working-directory: my-video
+        run: npm run lint
+
+      - name: Run deterministic 3D scene & character unit tests
+        run: |
+          npx --yes tsx --test \
+            my-video/src/scene/skyMath.test.ts \
+            my-video/src/scene/island/islandMath.test.ts \
+            my-video/src/scene/island/islandBuildingsMath.test.ts \
+            my-video/src/scene/roads/roadNetworkMath.test.ts \
+            my-video/src/scene/airport/airport.test.ts \
+            my-video/src/scene/apartment/heroApartmentRoom.test.ts \
+            my-video/src/scene/characters/cityCharactersPlacement.test.ts \
+            my-video/src/scene/characters/guy/basePersonRig.test.ts \
+            my-video/src/scene/characters/ember/emberPhysics.test.ts \
+            my-video/src/scene/characters/lumi/lumiRig.test.ts \
+            my-video/src/scene/characters/villain/villainPhysics.test.ts
+
+      - name: Verify Remotion Studio production bundle
+        working-directory: my-video
+        run: npm run build
